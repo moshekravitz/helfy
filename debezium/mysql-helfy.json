@@ -1,0 +1,13 @@
+{
+  "connector.class": "io.debezium.connector.mysql.MySqlConnector",
+  "database.hostname": "db",
+  "database.port": "3306",
+  "database.user": "debezium",
+  "database.password": "changeme",
+  "database.server.id": "184054",
+  "topic.prefix": "helfy",
+  "database.include.list": "helfy_db",
+  "table.include.list": "helfy_db.tickets,helfy_db.comments",
+  "schema.history.internal.kafka.bootstrap.servers": "kafka:9092",
+  "schema.history.internal.kafka.topic": "schemahistory.helfy"
+}

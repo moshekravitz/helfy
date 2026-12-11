@@ -1,0 +1,20 @@
+CREATE DATABASE IF NOT EXISTS helfy_db;
+USE helfy_db;
+
+CREATE TABLE tickets (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    title VARCHAR(150) NOT NULL,
+    status VARCHAR(20) DEFAULT 'open',
+    created_by VARCHAR(80)
+);
+
+CREATE TABLE comments (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    ticket_id INT NOT NULL,
+    message TEXT NOT NULL,
+    FOREIGN KEY (ticket_id) REFERENCES tickets(id)
+);
+
+CREATE USER 'debezium'@'%' IDENTIFIED BY 'changeme';
+GRANT SELECT, RELOAD, SHOW DATABASES, REPLICATION SLAVE, REPLICATION CLIENT ON *.* TO 'debezium'@'%';
+FLUSH PRIVILEGES;
