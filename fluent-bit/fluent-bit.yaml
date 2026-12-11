@@ -21,7 +21,7 @@ pipeline:
   outputs:
     - name: es
       match: "*"
-      host: elasticsearch
+      host: elastic
       port: 9200
       index: cdc-events
       suppress_type_name: on

@@ -21,6 +21,7 @@ const run = async () => {
 
     await consumer.run({
     eachMessage: async ({ topic, partition, message }) => {
+        if (!message.value) return
         const { payload } = JSON.parse(message.value.toString())
         const table = payload.source.table
         const operation = payload.op
