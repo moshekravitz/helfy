@@ -48,3 +48,9 @@ services:
     volumes:
       - ./debezium:/connectors:ro
     command: -i -X  PUT -H "Accept:application/json" -H "Content-Type:application/json" http://connect:8083/connectors/mysql-helfy/config -d @/connectors/mysql-helfy.json
+  consumer:
+    build: ./nodejs
+    ports:
+      - "65530:65530"
+    depends_on:
+      - kafka
