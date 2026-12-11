@@ -1,0 +1,30 @@
+service:
+  flush: 1
+
+parsers:
+  - name: json
+    format: json
+
+pipeline:
+  inputs:
+    - name: forward
+      listen: 0.0.0.0
+      port: 24224
+
+  filters:
+    - name: parser
+      match: consumer
+      key_name: log
+      parser: json
+      reserve_data: on
+
+  outputs:
+    - name: es
+      match: "*"
+      host: elasticsearch
+      port: 9200
+      index: cdc-events
+      suppress_type_name: on
+      logstash_format: on
+      logstash_prefix: cdc
+      replace_dots: on
